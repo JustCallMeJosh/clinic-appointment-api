@@ -1,7 +1,4 @@
-_pycache
-
-*. pyc
-
+__pycache__/
+*.pyc
 .env
-
-vscode/
+.vscode/
