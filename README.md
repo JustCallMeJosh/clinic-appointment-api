@@ -35,3 +35,35 @@ prebuilt Docker image named clinic-fastapi-base:1.0.
 docker compose up -- build
 
 Open http://localhost:8000/docs.
+
+## Authentication
+
+This API utilizes **Bearer Token Authentication** to secure specific endpoints. For development and testing purposes, the authentication system is currently simplified.
+
+---
+
+### 1. Test Credentials
+
+You can authenticate and test the API using the following pre-configured administrative account:
+
+| Field | Value |
+| :--- | :--- |
+| **Username** | `admin` |
+| **Password** | `clinic123` |
+
+---
+
+### 2. Authentication Flow
+
+To access secured data, follow this multi-step flow within the API or your API client:
+
+#### Step A: Generate an Access Token
+Send a `POST` request to the `/login` endpoint with the test credentials in the request body.
+
+* **Endpoint:** `POST http://localhost:8000/login`
+* **Sample Request Body:**
+  ```json
+  {
+    "username": "admin",
+    "password": "clinic123"
+  }
